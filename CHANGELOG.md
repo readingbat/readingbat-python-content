@@ -8,6 +8,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.3.0] - 2026-12-02
+
+Dependency and toolchain refresh. No runtime behavior, challenge content, or
+public DSL has changed.
+
+### Changed
+- Upgraded the Gradle wrapper from 9.8.1 to 9.9.3.
+- Bumped dependencies: Kotlin → 2.5.0, Ktor → 3.6.2, Kotest → 6.2.7, `readingbat-core` → 3.7.0, `common-utils` → 5.5.0, `kotlin-logging` → 8.0.7.
+- Bumped build plugins: detekt → 2.0.0-alpha.7, versions plugin → 0.67.0.
+- The Gradle wrapper jar was regenerated as part of the wrapper upgrade.
+
+### Upgrade notes
+- Kotlin moved up a minor version (2.4.21 → 2.5.0). The project's Kotlin sources compile, lint, and pass the full test suite unchanged.
+
 ## [1.2.0] - 2026-10-13
 
 Dependency and toolchain refresh, a quieter dependency-update report, and the
@@ -118,7 +132,8 @@ are less complete than later ones. Structured changelog tracking begins with
 - `andor7` function name mismatch, and the unregistered `front_back` challenge.
 - Several incorrect challenge return types.
 
-[Unreleased]: https://github.com/readingbat/readingbat-python-content/compare/1.2.0...master
+[Unreleased]: https://github.com/readingbat/readingbat-python-content/compare/1.3.0...master
+[1.3.0]: https://github.com/readingbat/readingbat-python-content/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/readingbat/readingbat-python-content/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/readingbat/readingbat-python-content/compare/1.0.1...1.1.0
 [1.0.1]: https://github.com/readingbat/readingbat-python-content/compare/1.0.0...1.0.1

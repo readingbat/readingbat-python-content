@@ -1,5 +1,34 @@
 # Release Notes
 
+## 1.3.0 — dependency refresh
+
+A maintenance release: current versions of the build toolchain and runtime
+dependencies. No runtime behavior, challenge content, or public DSL has
+changed.
+
+### Highlights
+
+- **Gradle wrapper → 9.9.3.** Up from 9.8.1.
+- **Kotlin → 2.5.0.** Up a minor version from 2.4.21.
+- **Dependency upgrades.** Ktor → 3.6.2, Kotest → 6.2.7, `readingbat-core` →
+  3.7.0, `common-utils` → 5.5.0, `kotlin-logging` → 8.0.7.
+- **Build plugin upgrades.** detekt → 2.0.0-alpha.7, versions plugin → 0.67.0.
+  kotlinter (5.7.0) is unchanged.
+
+### Upgrade notes
+
+- The Kotlin sources compile, lint, and pass the full test suite on Kotlin
+  2.5.0 without changes.
+- Run `./gradlew --refresh-dependencies` (or `make build`) once after pulling so
+  the new plugin and dependency versions resolve.
+- The Java 25 toolchain requirement is unchanged.
+
+### Full diff
+
+See the [compare view on
+GitHub](https://github.com/readingbat/readingbat-python-content/compare/1.2.0...1.3.0)
+for the complete set of changes in this release.
+
 ## 1.2.0 — dependency refresh and a quieter update report
 
 A maintenance release: current versions of the build toolchain and runtime
