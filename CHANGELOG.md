@@ -6,9 +6,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Fixed
+## [1.4.0] - 2026-12-20
 
+Dependency and toolchain refresh, driven by a security release of
+prometheus-proxy that arrives through `readingbat-core`, plus test stderr in the
+console. No runtime behavior, challenge content, or public DSL has changed.
+
+### Changed
+- Bumped `readingbat-core` / `readingbat-kotest` 3.7.0 → 3.8.0, whose prometheus-proxy 4.11.0 is a security release, and `common-utils` (`core-utils`) 5.5.0 → 6.1.0, the common-utils version readingbat-core 3.8.0 is built on: 6.x isn't binary compatible with 5.x, so the two move together. Kotest 6.2.7 → 6.3.0 and Ktor 3.6.2 → 3.6.3 match what readingbat-core 3.8.0 brings.
+- Upgraded the Gradle wrapper from 9.9.3 to 9.9.4. The wrapper jar and scripts didn't change.
+- Bumped build plugins: kotlinter 5.7.0 → 6.0.0, detekt 2.0.0-alpha.7 → 2.0.0-alpha.8.
+
+### Fixed
 - Test stderr now shows in the console. `testLogging` listed `STANDARD_ERROR` and then set `showStandardStreams = false`, which removes both stream events, so anything a test wrote to stderr reached only the JUnit XML report.
+
+### Upgrade notes
+- `common-utils` crossed a major version (5.5.0 → 6.1.0), and 6.x isn't binary compatible with 5.x. If you pin `readingbat-core` or `common-utils` yourself, move them together. The project's Kotlin sources compile and pass the full test suite against 6.1.0 unchanged.
+- kotlinter moved up a major version (5.7.0 → 6.0.0). `make lint` passes with the existing `.editorconfig` and `build.gradle.kts` settings.
 
 ## [1.3.0] - 2026-12-02
 
@@ -134,7 +148,8 @@ are less complete than later ones. Structured changelog tracking begins with
 - `andor7` function name mismatch, and the unregistered `front_back` challenge.
 - Several incorrect challenge return types.
 
-[Unreleased]: https://github.com/readingbat/readingbat-python-content/compare/1.3.0...master
+[Unreleased]: https://github.com/readingbat/readingbat-python-content/compare/1.4.0...master
+[1.4.0]: https://github.com/readingbat/readingbat-python-content/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/readingbat/readingbat-python-content/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/readingbat/readingbat-python-content/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/readingbat/readingbat-python-content/compare/1.0.1...1.1.0
