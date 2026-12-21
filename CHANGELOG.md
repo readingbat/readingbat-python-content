@@ -6,7 +6,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- Test stderr now shows in the console. `testLogging` listed `STANDARD_ERROR` and then set `showStandardStreams = false`, which removes both stream events, so anything a test wrote to stderr reached only the JUnit XML report.
 
 ## [1.3.0] - 2026-12-02
 
