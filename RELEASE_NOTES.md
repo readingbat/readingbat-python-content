@@ -1,5 +1,52 @@
 # Release Notes
 
+## 1.4.0 — security-driven dependency refresh
+
+A maintenance release: `readingbat-core` 3.8.0, which carries a security
+release of prometheus-proxy, the `common-utils` major version it needs,
+current build plugins, and test stderr in the console. No runtime behavior,
+challenge content, or public DSL has changed.
+
+### Highlights
+
+- **`readingbat-core` → 3.8.0.** Up from 3.7.0. It brings prometheus-proxy
+  4.11.0, a security release. `readingbat-kotest` moves with it.
+- **`common-utils` → 6.1.0.** Up a major version from 5.5.0. readingbat-core
+  3.8.0 is built on it, and 6.x isn't binary compatible with 5.x, so the two
+  move together.
+- **Dependency upgrades.** Kotest → 6.3.0, Ktor → 3.6.3, matching what
+  readingbat-core 3.8.0 brings. Kotlin (2.5.0) and `kotlin-logging` (8.0.7)
+  are unchanged.
+- **Build plugin upgrades.** kotlinter → 6.0.0, detekt → 2.0.0-alpha.8. The
+  versions plugin (0.67.0) is unchanged.
+- **Gradle wrapper → 9.9.4.** Up from 9.9.3. The wrapper jar and scripts
+  didn't change.
+
+### Fixed
+
+- **Test stderr shows in the console.** `testLogging` listed `STANDARD_ERROR`
+  and then set `showStandardStreams = false`, a setter that removes both stream
+  events, so anything a test wrote to stderr reached only the JUnit XML report.
+  Stdout stays hidden, because it isn't listed.
+
+### Upgrade notes
+
+- `common-utils` 6.x isn't binary compatible with 5.x. If you pin
+  `readingbat-core` or `common-utils` yourself, move them together. The
+  project's Kotlin sources compile and pass the full test suite against 6.1.0
+  without changes.
+- kotlinter moved up a major version (5.7.0 → 6.0.0). `make lint` passes with
+  the existing `.editorconfig` and `build.gradle.kts` settings.
+- Run `./gradlew --refresh-dependencies` (or `make build`) once after pulling so
+  the new plugin and dependency versions resolve.
+- The Java 25 toolchain requirement is unchanged.
+
+### Full diff
+
+See the [compare view on
+GitHub](https://github.com/readingbat/readingbat-python-content/compare/1.3.0...1.4.0)
+for the complete set of changes in this release.
+
 ## 1.3.0 — dependency refresh
 
 A maintenance release: current versions of the build toolchain and runtime
