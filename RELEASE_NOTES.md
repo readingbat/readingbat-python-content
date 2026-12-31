@@ -1,5 +1,43 @@
 # Release Notes
 
+## 1.5.0 — readingbat-core security release
+
+Moves to `readingbat-core` 3.10.0, a security release, and drops the direct
+`common-utils` dependency. No challenge content or `Content.kt` registration has
+changed.
+
+### Highlights
+
+- **`readingbat-core` → 3.10.0.** Up from 3.8.0. It fixes a hole that let a
+  crafted class-summary link run script in the account of the teacher who opened
+  it, which affects readingbat-core 1.3.0 through 3.9.0. It also moves three
+  libraries past known vulnerabilities. `readingbat-kotest` moves with it.
+- **`common-utils` is no longer declared here.** `readingbat-core` exposes
+  `core-utils` to the projects that use it, so `Content.kt` still gets
+  `GitHubRepo`, `FileSystemSource`, and `OwnerType`. The version now always
+  matches the one readingbat-core is built on (6.2.0 for 3.10.0), so the two no
+  longer have to be moved together by hand.
+- **Everything else is unchanged from 1.4.0.** Kotlin (2.5.0), Ktor (3.6.3),
+  Kotest (6.3.0), `kotlin-logging` (8.0.7), the build plugins, and the Gradle
+  wrapper (9.9.4) stay where they were.
+
+### Upgrade notes
+
+- If you serve this content with `dbmsEnabled` on, follow the upgrade steps in
+  the [readingbat-core 3.9.0
+  notes](https://github.com/readingbat/readingbat-core/releases/tag/3.9.0)
+  before deploying: it adds a database migration. The `application.conf` here
+  has the database off, so `make run` needs no migration.
+- Run `./gradlew --refresh-dependencies` (or `make build`) once after pulling so
+  the new dependency versions resolve.
+- The Java 25 toolchain requirement is unchanged.
+
+### Full diff
+
+See the [compare view on
+GitHub](https://github.com/readingbat/readingbat-python-content/compare/1.4.0...1.5.0)
+for the complete set of changes in this release.
+
 ## 1.4.0 — security-driven dependency refresh
 
 A maintenance release: `readingbat-core` 3.8.0, which carries a security
