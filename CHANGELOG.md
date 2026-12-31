@@ -6,6 +6,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-31
+
+Moves to `readingbat-core` 3.10.0, a security release, and drops the direct
+`common-utils` dependency. No challenge content or `Content.kt` registration has
+changed.
+
+### Changed
+- Bumped `readingbat-core` / `readingbat-kotest` 3.8.0 → 3.10.0. 3.10.0 fixes a hole that let a crafted class-summary link run script in a teacher's account, which affects readingbat-core 1.3.0 through 3.9.0, and moves three libraries past known vulnerabilities. 3.9.0 adds stored content, which this repo's `application.conf` leaves off.
+
+### Removed
+- The direct `common-utils` (`core-utils`) dependency and its `utils` version key. `readingbat-core` exposes `core-utils` to the projects that use it, so `Content.kt` still gets `GitHubRepo`, `FileSystemSource`, and `OwnerType`, now always at the version readingbat-core is built on (6.2.0 for 3.10.0).
+
+### Upgrade notes
+- If you serve this content with `dbmsEnabled` on, follow the upgrade steps in the [readingbat-core 3.9.0 notes](https://github.com/readingbat/readingbat-core/releases/tag/3.9.0) before deploying: it adds a database migration. The `application.conf` here has the database off, so `make run` needs no migration.
+
 ## [1.4.0] - 2026-12-20
 
 Dependency and toolchain refresh, driven by a security release of
@@ -148,7 +163,8 @@ are less complete than later ones. Structured changelog tracking begins with
 - `andor7` function name mismatch, and the unregistered `front_back` challenge.
 - Several incorrect challenge return types.
 
-[Unreleased]: https://github.com/readingbat/readingbat-python-content/compare/1.4.0...master
+[Unreleased]: https://github.com/readingbat/readingbat-python-content/compare/1.5.0...master
+[1.5.0]: https://github.com/readingbat/readingbat-python-content/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/readingbat/readingbat-python-content/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/readingbat/readingbat-python-content/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/readingbat/readingbat-python-content/compare/1.1.0...1.2.0
